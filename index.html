@@ -89,8 +89,16 @@ html[data-mode="aesthetic"] .switch i{transform:translateX(100%)}
 .ticks li{padding-left:30px;position:relative}
 .ticks li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
 /* before after */
-.baTog{margin-top:26px}.baTog b{font-size:20px;line-height:1;transition:transform .25s}.baTog[aria-expanded="true"] b{transform:rotate(45deg)}.baTog .c,.baTog[aria-expanded="true"] .o{display:none}.baTog[aria-expanded="true"] .c{display:inline}.ba[hidden]{display:none}
-.ba{display:grid;grid-template-columns:1.4fr .6fr;gap:28px;margin-top:34px}
+.baH{margin:0}.baH button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;cursor:pointer;font:inherit;color:inherit;padding:6px 0;border-bottom:1px solid var(--line)}
+.baH button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.chev{flex:none;width:48px;height:48px;border-radius:50%;background:var(--green);position:relative;animation:chevBob 1.6s ease-in-out infinite}
+.chev::before{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border:solid var(--onGreen);border-width:0 3px 3px 0;transform:translate(-50%,-70%) rotate(45deg);transition:transform .3s}
+#baTog[aria-expanded="true"] .chev{animation:none}
+#baTog[aria-expanded="true"] .chev::before{transform:translate(-50%,-30%) rotate(-135deg)}
+@keyframes chevBob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@media(prefers-reduced-motion:reduce){.chev{animation:none}}
+.ba[hidden]{display:none}
+.ba{display:grid;grid-template-columns:1.4fr .6fr;gap:28px;margin-top:26px}
 .cmp{position:relative;aspect-ratio:2/1.02;border-radius:var(--r);overflow:hidden;--p:50%;background:#ddd;user-select:none}
 .cmp .lay{position:absolute;inset:0;background-size:100% 204%;background-repeat:no-repeat}
 .cmp .a{background-position:center bottom}
@@ -238,9 +246,8 @@ header{position:static}
 </div></section>
 
 <section id="radovi"><div class="wrap">
-<h2 data-t="baH"></h2><p class="lead" data-t="baLead"></p>
-<button type="button" class="btn ghost baTog" id="baTog" aria-expanded="false" aria-controls="baBox"><span class="o" data-t="baOpen"></span><span class="c" data-t="baClose"></span><b aria-hidden="true">+</b></button>
-<div class="ba" id="baBox" hidden>
+<h2 class="baH"><button type="button" id="baTog" aria-expanded="false" aria-controls="baBox"><span data-t="baH"></span><i class="chev" aria-hidden="true"></i></button></h2>
+<div class="ba" id="baBox" hidden><p class="lead" data-t="baLead" style="grid-column:1/-1;margin:0"></p>
 <div>
 <div class="cmp" id="cmp"><div class="lay a" id="after"></div><div class="lay b" id="before"></div><div class="bar"></div>
 <span class="tag" style="left:12px" data-t="before"></span><span class="tag" style="right:12px" data-t="after"></span>
@@ -324,7 +331,7 @@ book:['Zakažite termin','Book a visit','Записаться'],seeWork:['Pogled
 svcLead:['Otvorite uslugu da pročitate više i zakažete upravo nju.','Open a service to read more and book it directly.','Откройте услугу, чтобы узнать подробнее и записаться именно на неё.'],
 bookThis:['Zakažite ovu uslugu','Book this service','Записаться на эту услугу'],
 baH:['Prije i poslije','Before and after','До и после'],baLead:['Povucite liniju lijevo i desno i uporedite rezultat na radovima iz naše ordinacije.','Drag the line left and right to compare results from our own practice.','Двигайте линию влево и вправо и сравнивайте результаты наших работ.'],
-baOpen:['Prikaži radove prije i poslije','Show before & after photos','Показать работы «до и после»'],baClose:['Sakrij radove','Hide photos','Скрыть фото'],before:['Prije','Before','До'],after:['Poslije','After','После'],baNote:['Fotografije radova ordinacije Mitranić. Rezultati se razlikuju od pacijenta do pacijenta.','Photos of work by Mitranić clinic. Results differ from patient to patient.','Фото работ клиники Mitranić. Результаты у разных пациентов различаются.'],
+before:['Prije','Before','До'],after:['Poslije','After','После'],baNote:['Fotografije radova ordinacije Mitranić. Rezultati se razlikuju od pacijenta do pacijenta.','Photos of work by Mitranić clinic. Results differ from patient to patient.','Фото работ клиники Mitranić. Результаты у разных пациентов различаются.'],
 bkH:['Zakazivanje u četiri koraka','Book in four steps','Запись в четыре шага'],bkLead:['Izaberite uslugu, doktora i vrijeme koje vam odgovara. Ordinacija potvrđuje termin porukom.','Pick a service, a doctor and a time that suits you. The clinic confirms by message.','Выберите услугу, врача и удобное время. Клиника подтвердит запись сообщением.'],
 wH:['Vaša garancija na jednom mjestu','Check your warranty','Ваша гарантия'],wLead:['Izaberite rad i datum kada je urađen. Vidjećete do kada važi garancija i kada su godišnji pregledi.','Choose the work and the date it was done to see when the warranty ends and when yearly check-ups are due.','Выберите вид работы и дату выполнения: увидите срок гарантии и даты ежегодных осмотров.'],
 wDate:['Datum kada je rad urađen','Date the work was done','Дата выполнения работы'],wImp:['Straumann implantati imaju i garanciju proizvođača na materijal.','Straumann implants also carry the manufacturer’s material warranty.','На импланты Straumann действует также гарантия производителя на материал.'],

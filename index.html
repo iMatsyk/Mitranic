@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="sr-Latn-ME" data-style="svjetlo" data-mode="dental">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mitranić dental &amp; aesthetic — maketa novog sajta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;600;700;800&family=Prata&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4D5;--soft:#E9E8CA;--card:#FCFAE8;--ink:#0A3323;--mute:#3E5D4A;--green:#105666;--accent:#105666;--onGreen:#F7F4D5;--deco:#839958;--line:#D6D6B4;--deep:#0A3323;--onDeep:#F7F4D5;--r:26px;--display:"Prata",Georgia,serif}
+html[data-style="vece"]{--bg:#0A3323;--soft:#1B412F;--card:#264A38;--ink:#F7F4D5;--mute:#C8CDB1;--green:#839958;--accent:#F7F4D5;--onGreen:#0A3323;--deco:#839958;--line:#3A5C48;--deep:#06241A;--onDeep:#F7F4D5;--r:6px}
+html[data-mode="aesthetic"][data-style="svjetlo"]{--soft:#E9E8CA}
+img{background:var(--soft)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Mulish,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.18}
+h1{font-size:clamp(36px,5.2vw,68px)}
+h2{font-size:clamp(28px,3.6vw,46px);margin-bottom:16px}
+h3{font-size:21px}
+.lead{color:var(--mute);max-width:62ch;font-size:17px}
+section{padding:90px 0}
+.alt{background:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:calc(var(--r)*2);background:var(--green);color:var(--onGreen);font-weight:800;text-decoration:none;border:2px solid var(--green)}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+/* header */
+.top{background:var(--deep);color:var(--onDeep);font-size:13.5px}
+.top .wrap{display:flex;gap:22px;align-items:center;min-height:40px;flex-wrap:wrap}
+.top a{text-decoration:none}
+.state{margin-left:auto;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:#e0a23a}
+.dot.on{background:#839958}
+header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:76px}
+.logo{height:46px;width:auto}
+.logoBox{display:flex;border-radius:8px}
+html[data-style="vece"] .logoBox{background:#F7F4D5;padding:4px 10px}
+html[data-style="vece"] .logo{height:40px}
+nav{display:flex;gap:20px;margin-left:auto;font-weight:600;font-size:15px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--accent)}
+.seg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:40px;gap:2px}
+.seg button{padding:5px 11px;border-radius:30px;font-weight:700;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--green);color:var(--onGreen)}
+.burger{display:none;font-size:24px;padding:4px 8px}
+/* hero */
+.hero{padding:34px 0 70px;background:var(--soft)}
+.switch{display:grid;grid-template-columns:1fr 1fr;max-width:520px;margin-bottom:34px;background:var(--card);border-radius:60px;padding:6px;border:1px solid var(--line);position:relative}
+.switch button{position:relative;z-index:1;padding:13px 8px;font-weight:800;border-radius:50px}
+.switch i{position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);background:var(--green);border-radius:50px;transition:transform .35s cubic-bezier(.6,0,.2,1)}
+html[data-mode="aesthetic"] .switch i{transform:translateX(100%)}
+.switch button[aria-pressed="true"]{color:var(--onGreen)}
+.heroGrid{display:grid;grid-template-columns:1fr 1.08fr;gap:48px;align-items:center}
+.slogan{font-weight:800;color:var(--accent);font-size:19px;margin-top:18px}
+.hero .lead{margin:12px 0 28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.visual{position:relative;padding-bottom:42px}
+.visual>img{width:100%;aspect-ratio:4/3.3;object-fit:cover;border-radius:var(--r)}
+.who{position:absolute;left:-18px;bottom:0;display:flex;gap:14px;align-items:center;background:var(--card);padding:10px 22px 10px 10px;border-radius:var(--r);box-shadow:0 18px 40px -18px rgba(10,30,5,.4)}
+.who img{width:74px;height:90px;object-fit:cover;object-position:top;background:#fff;border-radius:calc(var(--r)*.7)}
+.who b{display:block}.who span{color:var(--mute);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:54px}
+.facts div{border-top:3px solid var(--deco);padding-top:14px}
+.facts b{display:block;font-family:var(--display);font-weight:400;font-size:20px}
+.facts span{color:var(--mute);font-size:15px}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,1fr);column-gap:36px;margin-top:34px;align-items:start}
+.svc details{border-bottom:1px solid var(--line)}
+.svc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-family:var(--display);font-size:20px}
+.svc summary::-webkit-details-marker{display:none}
+.svc summary::after{content:"+";font-family:Mulish;font-size:22px;width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
+.alt .svc summary::after{background:var(--card)}
+.svc details[open] summary::after{content:"−";background:var(--green);color:var(--onGreen)}
+.svc p{color:var(--mute);margin-bottom:14px}
+.svc .btn{margin-bottom:22px;min-height:40px;padding:7px 18px;font-size:14px}
+/* makeover */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split>img{width:100%;border-radius:var(--r);aspect-ratio:4/3;object-fit:cover}
+.ticks{list-style:none;margin-top:22px;display:grid;gap:10px}
+.ticks li{padding-left:30px;position:relative}
+.ticks li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+/* before after */
+.ba{display:grid;grid-template-columns:1.4fr .6fr;gap:28px;margin-top:34px}
+.cmp{position:relative;aspect-ratio:2/1.02;border-radius:var(--r);overflow:hidden;--p:50%;background:#ddd;user-select:none}
+.cmp .lay{position:absolute;inset:0;background-size:100% 204%;background-repeat:no-repeat}
+.cmp .a{background-position:center bottom}
+.cmp .b{background-position:center top;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.cmp .bar::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--green);color:var(--onGreen);display:grid;place-items:center;font-weight:800;white-space:nowrap}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.cmp:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+.tag{position:absolute;bottom:12px;padding:3px 12px;border-radius:20px;background:rgba(20,25,18,.75);color:#fff;font-size:13px;font-weight:700;pointer-events:none}
+.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.thumbs button{border-radius:calc(var(--r)*.5);overflow:hidden;border:3px solid transparent;aspect-ratio:1}
+.thumbs button[aria-pressed="true"]{border-color:var(--green)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.note{font-size:13.5px;color:var(--mute);margin-top:12px}
+/* panels */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3.4vw,38px);margin-top:34px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;list-style:none;margin-bottom:30px}
+.steps li{border-top:4px solid var(--line);padding-top:8px;font-size:13.5px;color:var(--mute);font-weight:700}
+.steps li.done{border-color:var(--green);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 22px}
+.chip{padding:10px 16px;border-radius:calc(var(--r)*1.6);border:1.5px solid var(--line);font-weight:600;text-align:left}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--onGreen)}
+.chip small{display:block;font-size:12px;opacity:.75}
+label.f{display:grid;gap:6px;font-weight:700;font-size:14px}
+input[type=text],input[type=tel],input[type=date],select{width:100%;min-height:48px;padding:10px 14px;border-radius:calc(var(--r)*.5);border:1.5px solid var(--line);background:var(--bg)}
+html[data-style="vece"] input,html[data-style="vece"] select{color-scheme:dark}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+.summary{background:var(--soft);border-radius:calc(var(--r)*.6);padding:18px;white-space:pre-line;margin:8px 0 16px;overflow-wrap:anywhere}
+.err{color:#b4472a;font-weight:700;font-size:14px;min-height:22px}
+/* warranty */
+.wGrid{display:grid;grid-template-columns:1fr 1fr;gap:38px}
+.years{font-family:var(--display);font-size:clamp(52px,7vw,86px);line-height:1;color:var(--accent)}
+.line{list-style:none;margin:18px 0;border-left:3px solid var(--line)}
+.line li{position:relative;padding:0 0 14px 22px}
+.line li::before{content:"";position:absolute;left:-8px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--deco)}
+.line li.past{color:var(--mute)}.line li.past::before{background:var(--line)}
+.rules{margin-top:26px;border-top:1px solid var(--line)}
+.rules details{border-bottom:1px solid var(--line);padding:14px 0}
+.rules summary{cursor:pointer;font-weight:800}
+.rules ul{padding:10px 0 0 20px;color:var(--mute);display:grid;gap:6px}
+/* tourism */
+.tour{background:var(--deep);color:var(--onDeep)}
+.tour .lead{color:#C8CDB1}
+.tour .panel{color:var(--ink)}
+.bar4{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:28px}
+.bar4 ul{list-style:none;display:grid;gap:6px}.bar4 li::before{content:"• ";color:#839958}
+.bar4 h3{margin-bottom:10px}
+/* team, gallery */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:34px}
+.team figure{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.team img{width:100%;aspect-ratio:320/400;object-fit:cover;object-position:top;background:#fff}
+.team figcaption{padding:18px 20px}
+.team p{color:var(--mute);font-size:14.5px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:12px;margin-top:34px}
+.gal button{overflow:hidden;border-radius:calc(var(--r)*.6);padding:0}
+.gal button:nth-child(1),.gal button:nth-child(6){grid-column:span 2;grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover}
+dialog{margin:auto;border:0;background:transparent;max-width:min(1100px,94vw);color:#fff;overflow:visible}
+dialog::backdrop{background:rgba(5,12,6,.92)}
+dialog img{max-height:78vh;border-radius:8px;margin:0 auto}
+dialog div{display:flex;justify-content:center;gap:12px;margin-top:12px}
+dialog button{padding:8px 20px;border:1px solid #fff6;border-radius:30px;color:#fff}
+/* contact */
+.contact dl{display:grid;gap:18px;margin-top:24px}
+.contact dt{font-weight:800}.contact dd{color:var(--mute)}
+.hours{width:100%;border-collapse:collapse}.hours td{padding:2px 0}.hours td+td{text-align:right}
+.hours tr.now{color:var(--ink);font-weight:800}
+iframe{width:100%;height:100%;min-height:420px;border:0;border-radius:var(--r)}
+footer{background:var(--deep);color:var(--onDeep);padding:36px 0 100px;font-size:14px}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+.dock{display:none;position:fixed;left:10px;right:10px;bottom:10px;z-index:50;gap:8px}
+.dock a{flex:1;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.dock a.ghost{background:var(--card)}
+@media(max-width:1080px){nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;padding:18px 24px;border-bottom:1px solid var(--line)}nav.open{display:flex}.burger{display:block}.tools{margin-left:auto;display:flex;gap:8px}}
+@media(max-width:860px){
+section{padding:60px 0}
+.heroGrid,.split,.ba,.wGrid,.contact .split{grid-template-columns:1fr;gap:30px}
+.facts,.team{grid-template-columns:1fr}
+.team{max-width:380px}
+.svc{grid-template-columns:1fr}
+.gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px}
+.thumbs{grid-template-columns:repeat(4,1fr)}
+.who{left:10px}
+.top .state{margin-left:0}.top .mail{display:none}.top .wrap{gap:6px 16px;padding-top:6px;padding-bottom:6px}
+.dock{display:flex}
+}
+@media(max-width:600px){
+header .wrap{flex-wrap:wrap;gap:8px;padding:10px 16px;min-height:0}
+.logo,html[data-style="vece"] .logo{height:34px}
+.tools{order:3;width:100%;justify-content:space-between;flex-wrap:wrap}
+.burger{margin-left:auto}
+.wrap{padding:0 16px}
+.two,.bar4{grid-template-columns:1fr}
+.steps li span{display:none}
+header{position:static}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<a href="tel:+38269228089">+382 69 228 089</a><a href="tel:+38268447245">+382 68 447 245</a><a class="mail" href="mailto:info@mitranicdental.com">info@mitranicdental.com</a>
+<span class="state"><span class="dot" id="dot"></span><span id="openTxt"></span></span>
+</div></div>
+
+<header><div class="wrap">
+<a class="logoBox" href="#top"><img class="logo" src="https://mitranicdental.com/wp-content/uploads/2015/12/stomatoloskaordinacija_mitranic_retinalogo.png" alt="Mitranić" width="110" height="46"></a>
+<nav id="nav">
+<a href="#usluge" data-t="nServ"></a><a href="#radovi" data-t="nWork"></a><a href="#garancija" data-t="nWar"></a><a href="#turizam" data-t="nTour"></a><a href="#tim" data-t="nTeam"></a><a href="#kontakt" data-t="nCon"></a>
+</nav>
+<div class="tools">
+<div class="seg" id="langs" aria-label="Jezik / Language"><button data-l="0">ME</button><button data-l="1">EN</button><button data-l="2">RU</button></div>
+<div class="seg" id="styles"><button data-s="svjetlo" data-t="sLight"></button><button data-s="vece" data-t="sDark"></button></div>
+</div>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div class="switch"><i></i><button data-m="dental" data-t="mDent"></button><button data-m="aesthetic" data-t="mAes"></button></div>
+<div class="heroGrid">
+<div>
+<h1 id="h1"></h1>
+<p class="slogan" lang="sr-Latn-ME">Kvalitet bez kompromisa</p>
+<p class="lead" id="heroTxt"></p>
+<div class="actions"><a class="btn" href="#zakazivanje" data-t="book"></a><a class="btn ghost" href="#radovi" data-t="seeWork"></a></div>
+</div>
+<div class="visual">
+<img id="heroImg" alt="" fetchpriority="high">
+<div class="who"><img id="whoImg" alt=""><div><b id="whoName"></b><span id="whoRole"></span></div></div>
+</div>
+</div>
+<div class="facts" id="facts"></div>
+</div></div>
+
+<section id="usluge"><div class="wrap">
+<h2 id="svcH"></h2><p class="lead" data-t="svcLead"></p>
+<div class="svc" id="svc"></div>
+</div></section>
+
+<section class="alt"><div class="wrap split">
+<div><h2 id="mkH"></h2><p class="lead" id="mkP"></p><ul class="ticks" id="mkL"></ul></div>
+<img id="mkImg" alt="">
+</div></section>
+
+<section id="radovi"><div class="wrap">
+<h2 data-t="baH"></h2><p class="lead" data-t="baLead"></p>
+<div class="ba">
+<div>
+<div class="cmp" id="cmp"><div class="lay a" id="after"></div><div class="lay b" id="before"></div><div class="bar"></div>
+<span class="tag" style="left:12px" data-t="before"></span><span class="tag" style="right:12px" data-t="after"></span>
+<input type="range" id="range" min="0" max="100" value="50"></div>
+<p class="note" data-t="baNote"></p>
+</div>
+<div class="thumbs" id="thumbs"></div>
+</div>
+</div></section>
+
+<section id="zakazivanje" class="alt"><div class="wrap">
+<h2 data-t="bkH"></h2><p class="lead" data-t="bkLead"></p>
+<div class="panel"><ol class="steps" id="steps"></ol><div id="wizard"></div></div>
+</div></section>
+
+<section id="garancija"><div class="wrap">
+<h2 data-t="wH"></h2><p class="lead" data-t="wLead"></p>
+<div class="panel">
+<div class="chips" id="wTypes"></div>
+<div class="wGrid">
+<div><div class="years" id="wYears"></div>
+<label class="f" style="margin-top:22px"><span data-t="wDate"></span><input type="date" id="wDate"></label>
+<p class="note" data-t="wImp"></p></div>
+<div><div id="wOut"></div></div>
+</div>
+<div class="rules" id="rules"></div>
+</div>
+</div></section>
+
+<section id="turizam" class="tour"><div class="wrap split" style="align-items:start">
+<div><h2 data-t="tH"></h2><p class="lead" data-t="tLead"></p><div class="bar4" id="why"></div></div>
+<div class="panel" style="margin-top:0">
+<h3 data-t="tPlan"></h3>
+<div class="chips" id="tTreat"></div>
+<div class="two"><label class="f"><span data-t="tIn"></span><input type="date" id="tIn"></label><label class="f"><span data-t="tOut"></span><input type="date" id="tOut"></label></div>
+<label class="f"><span data-t="tFrom"></span><input type="text" id="tFrom" autocomplete="country-name"></label>
+<div class="summary" id="tSum" style="margin-top:16px" aria-live="polite"></div>
+<div class="actions"><a class="btn" id="tMail" data-t="tSend"></a><button class="btn ghost" id="tCopy" data-t="copy"></button></div>
+</div>
+</div></section>
+
+<section id="tim" class="alt"><div class="wrap">
+<h2 data-t="teamH"></h2><p class="lead" data-t="teamLead"></p>
+<div class="team" id="team"></div>
+</div></section>
+
+<section id="prostor"><div class="wrap">
+<h2 data-t="galH"></h2><p class="lead" data-t="galLead"></p>
+<div class="gal" id="gal"></div>
+</div></section>
+
+<section id="kontakt" class="alt contact"><div class="wrap split" style="align-items:stretch">
+<div><h2 data-t="cH"></h2>
+<dl>
+<div><dt data-t="cAddr"></dt><dd>Poslovni centar Topolica, Jovana Tomaševića G9<br><span data-t="floor"></span>, 85000 Bar</dd></div>
+<div><dt data-t="cPhone"></dt><dd><a href="tel:+38269228089">+382 69 228 089</a> <br><a href="tel:+38268447245">+382 68 447 245</a><br><a href="mailto:info@mitranicdental.com">info@mitranicdental.com</a></dd></div>
+<div><dt data-t="cHours"></dt><dd><table class="hours" id="hours"></table></dd></div>
+<div><dt>Instagram</dt><dd><a href="https://www.instagram.com/mitranic_dental/" target="_blank" rel="noopener">@mitranic_dental</a><br><a href="https://www.instagram.com/dr_mitranic/" target="_blank" rel="noopener">@dr_mitranic</a></dd></div>
+</dl>
+<p style="margin-top:24px"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=42.0992163,19.0942996" data-t="route"></a></p>
+</div>
+<iframe title="Google Maps" loading="lazy" src="https://maps.google.com/maps?q=42.0992163,19.0942996&z=17&output=embed"></iframe>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Mitranić dental &amp; aesthetic, Bar</span><span data-t="foot"></span></div></footer>
+<div class="dock"><a class="btn ghost" href="tel:+38269228089" data-t="call"></a><a class="btn" href="#zakazivanje" data-t="book"></a></div>
+<dialog id="lb"><img id="lbImg" alt=""><div><button data-g="-1" aria-label="prev">‹</button><button data-g="0">✕</button><button data-g="1" aria-label="next">›</button></div></dialog>
+
+<script>
+addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;const n=+(i.dataset.r||0);if(n<3){i.dataset.r=n+1;const b=i.src.split('?')[0];setTimeout(()=>{i.src=b+'?r='+(n+1)},700*(n+1))}else if(i.closest('.who'))i.closest('.who').style.display='none';else i.style.visibility='hidden'},true);
+const U='https://mitranicdental.com/wp-content/uploads/';
+let L=0,mode='dental';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const tr=a=>Array.isArray(a)?a[L]:a;
+const T={
+nServ:['Usluge','Services','Услуги'],nWork:['Prije i poslije','Before & after','До и после'],nWar:['Garancija','Warranty','Гарантия'],nTour:['Dentalni turizam','Dental tourism','Дент-туризм'],nTeam:['Tim','Team','Команда'],nCon:['Kontakt','Contact','Контакты'],
+sLight:['Svijetli','Light','Светлый'],sDark:['Tamni','Dark','Тёмный'],
+mDent:['Stomatologija','Dentistry','Стоматология'],mAes:['Estetska medicina','Aesthetics','Эстетика'],
+book:['Zakažite termin','Book a visit','Записаться'],seeWork:['Pogledajte radove','See our work','Смотреть работы'],call:['Pozovite','Call','Позвонить'],
+svcLead:['Otvorite uslugu da pročitate više i zakažete upravo nju.','Open a service to read more and book it directly.','Откройте услугу, чтобы узнать подробнее и записаться именно на неё.'],
+bookThis:['Zakažite ovu uslugu','Book this service','Записаться на эту услугу'],
+baH:['Prije i poslije','Before and after','До и после'],baLead:['Povucite liniju lijevo i desno i uporedite rezultat na radovima iz naše ordinacije.','Drag the line left and right to compare results from our own practice.','Двигайте линию влево и вправо и сравнивайте результаты наших работ.'],
+before:['Prije','Before','До'],after:['Poslije','After','После'],baNote:['Fotografije radova ordinacije Mitranić. Rezultati se razlikuju od pacijenta do pacijenta.','Photos of work by Mitranić clinic. Results differ from patient to patient.','Фото работ клиники Mitranić. Результаты у разных пациентов различаются.'],
+bkH:['Zakazivanje u četiri koraka','Book in four steps','Запись в четыре шага'],bkLead:['Izaberite uslugu, doktora i vrijeme koje vam odgovara. Ordinacija potvrđuje termin porukom.','Pick a service, a doctor and a time that suits you. The clinic confirms by message.','Выберите услугу, врача и удобное время. Клиника подтвердит запись сообщением.'],
+wH:['Vaša garancija na jednom mjestu','Check your warranty','Ваша гарантия'],wLead:['Izaberite rad i datum kada je urađen. Vidjećete do kada važi garancija i kada su godišnji pregledi.','Choose the work and the date it was done to see when the warranty ends and when yearly check-ups are due.','Выберите вид работы и дату выполнения: увидите срок гарантии и даты ежегодных осмотров.'],
+wDate:['Datum kada je rad urađen','Date the work was done','Дата выполнения работы'],wImp:['Straumann implantati imaju i garanciju proizvođača na materijal.','Straumann implants also carry the manufacturer’s material warranty.','На импланты Straumann действует также гарантия производителя на материал.'],
+wPick:['Unesite datum da biste vidjeli plan pregleda.','Enter a date to see your check-up plan.','Укажите дату, чтобы увидеть план осмотров.'],wUntil:['Garancija važi do','Warranty valid until','Гарантия действует до'],wOver:['Garantni rok je istekao','The warranty period ended on','Гарантийный срок истёк'],wCheck:['Godišnji pregled, najkasnije','Yearly check-up, no later than','Ежегодный осмотр, не позднее'],wIcs:['Dodajte podsjetnike u kalendar','Add reminders to calendar','Добавить напоминания в календарь'],
+tH:['Liječenje i odmor u Baru','Treatment and a holiday in Bar','Лечение и отдых в Баре'],tLead:['Iskoristite našu stručnost i našu lokaciju: ordinacija je u centru Bara, na oko 100 m od obale.','Make use of our expertise and location: the clinic is in the centre of Bar, about 100 m from the shore.','Воспользуйтесь нашим опытом и расположением: клиника в центре Бара, примерно в 100 м от берега.'],
+tPlan:['Isplanirajte posjetu','Plan your visit','Спланируйте поездку'],tIn:['Dolazak','Arrival','Приезд'],tOut:['Odlazak','Departure','Отъезд'],tFrom:['Iz koje zemlje dolazite?','Which country are you coming from?','Из какой страны вы приедете?'],tSend:['Pošaljite upit e-mailom','Send request by email','Отправить запрос на e-mail'],copy:['Kopirajte tekst','Copy text','Скопировать текст'],copied:['Kopirano','Copied','Скопировано'],
+teamH:['Ljudi kojima povjeravate osmijeh','The people behind your smile','Кому вы доверяете улыбку'],teamLead:['Svi zaposleni redovno učestvuju na stručnim skupovima i stalno se usavršavaju.','Our whole team regularly attends professional meetings and keeps training.','Вся команда регулярно участвует в профессиональных конференциях и постоянно учится.'],
+galH:['Ordinacija iznutra','Inside the clinic','Клиника изнутри'],galLead:['Pogledajte prostor prije prve posjete. Dodirnite fotografiju da je uvećate.','See the space before your first visit. Tap a photo to enlarge it.','Посмотрите на клинику до первого визита. Нажмите на фото, чтобы увеличить.'],
+cH:['Dođite kod nas','Visit us','Приходите к нам'],cAddr:['Adresa','Address','Адрес'],floor:['III sprat','3rd floor','3 этаж'],cPhone:['Telefon i e-mail','Phone and email','Телефон и e-mail'],cHours:['Radno vrijeme','Opening hours','Часы работы'],route:['Prikaži rutu','Get directions','Построить маршрут'],
+foot:['Maketa — prijedlog novog dizajna sajta','Mockup — a proposed new website design','Макет — предложение нового дизайна сайта']};
+
+const MODE={
+dental:{h1:['Zdrav osmijeh, bez straha od stolice','A healthy smile without fear of the chair','Здоровая улыбка без страха перед креслом'],
+txt:['Savremeno opremljena stomatološka ordinacija u centru Bara. Od preventive i dječje stomatologije do implantata i keramičkih krunica.','A modern dental practice in the centre of Bar, from prevention and children’s dentistry to implants and ceramic crowns.','Современно оснащённая стоматология в центре Бара: от профилактики и детской стоматологии до имплантов и керамических коронок.'],
+img:'2018/04/prostor_03-1024x683.jpg',who:'2016/01/mitranic_dental_mitranic_janko.jpg',name:'dr Janko Mitranić',role:['Stomatolog','Dentist','Стоматолог'],
+svcH:['Stomatološke usluge','Dental services','Стоматологические услуги'],
+facts:[[['Straumann implantati','Straumann implants','Импланты Straumann'],['U ponudi je i sistem Sweden & Martina.','The Sweden & Martina system is also available.','Также доступна система Sweden & Martina.']],[['Digitalni rendgen','Digital X-ray','Цифровой рентген'],['Do 90% manje zračenja od klasičnog snimanja.','Up to 90% less radiation than conventional X-ray.','До 90% меньше облучения, чем при обычном рентгене.']],[['Garancija do 5 godina','Up to 5-year warranty','Гарантия до 5 лет'],['Na krunice i mostove, uz godišnje preglede.','On crowns and bridges, with yearly check-ups.','На коронки и мосты при ежегодных осмотрах.']]],
+mkH:['Smile Makeover','Smile Makeover','Smile Makeover'],mkP:['Kompletan preobražaj osmijeha kombinacijom savremenih stomatoloških procedura.','A complete smile transformation combining modern dental procedures.','Полное преображение улыбки сочетанием современных стоматологических процедур.'],
+mkL:[['Detaljna anamneza: fotografije lica i profila, rendgenski snimci','Detailed assessment: face and profile photos, X-rays','Подробная диагностика: фото анфас и в профиль, рентген'],['Konzilijumski pristup planu terapije','Treatment plan discussed by specialists together','Консилиум специалистов при составлении плана'],['Plan prema fizionomiji, godinama, boji kože i očiju','A plan matched to your features, age, skin and eye colour','План с учётом черт лица, возраста, цвета кожи и глаз'],['Implantati, krunice, ortodoncija, izbjeljivanje, korekcija „gummy smile“','Implants, crowns, orthodontics, whitening, gummy-smile correction','Импланты, коронки, ортодонтия, отбеливание, коррекция десневой улыбки']],
+mkImg:'2018/04/prostor_01-1024x683.jpg',
+cases:['2016/12/mitranic_dental_galerija_08.jpg','2016/12/mitranic_dental_galerija_09.jpg','2018/05/rad-01.jpg','2018/05/rad-02.jpg'],
+services:[
+[['Preventivna stomatologija','Preventive dentistry','Профилактика'],['Redovni pregledi i savjeti kako da sačuvate zdravlje usta i zuba i spriječite oboljenja.','Regular check-ups and advice to keep teeth and gums healthy and prevent disease.','Регулярные осмотры и советы, как сохранить здоровье зубов и дёсен.']],
+[['Dječja stomatologija','Children’s dentistry','Детская стоматология'],['Strpljiv pristup najmlađima, da strah od stomatologa ne nastane.','A patient approach to the youngest, so fear of the dentist never starts.','Терпеливый подход к детям, чтобы страх перед стоматологом не появился.']],
+[['Konzervativna stomatologija','Restorative dentistry','Лечение зубов'],['Liječenje karijesa i kanala korijena, kompozitne ispune.','Treatment of decay and root canals, composite fillings.','Лечение кариеса и каналов, композитные пломбы.']],
+[['Fiksna protetika','Crowns and bridges','Коронки и мосты'],['Zbrinjavanje krezubosti keramičkim krunicama i mostovima.','Replacing missing teeth with ceramic crowns and bridges.','Восстановление зубного ряда керамическими коронками и мостами.']],
+[['Mobilna protetika','Dentures','Съёмные протезы'],['Totalne i parcijalne proteze za bezubost i krezubost.','Full and partial dentures.','Полные и частичные съёмные протезы.']],
+[['Ortodoncija','Orthodontics','Ортодонтия'],['Promjena položaja zuba ortodontskim tehnikama.','Moving teeth into place with orthodontic techniques.','Исправление положения зубов ортодонтическими методами.']],
+[['Izbjeljivanje zuba','Teeth whitening','Отбеливание зубов'],['Najčešće primjenjivana procedura za svjetliji osmijeh.','The most requested procedure for a brighter smile.','Самая популярная процедура для более светлой улыбки.']],
+[['Implantati','Implants','Имплантация'],['Straumann i Sweden & Martina. Ugradnja u lokalnoj anesteziji, zarastanje 3–6 mjeseci, zatim protetski rad.','Straumann and Sweden & Martina. Placed under local anaesthetic, 3–6 months of healing, then the crown.','Straumann и Sweden & Martina. Установка под местной анестезией, приживление 3–6 месяцев, затем протезирование.']],
+[['Digitalna radiografija','Digital radiography','Цифровая рентгенография'],['Precizniji snimci i do 90% manje zračenja. Aparat Sirona.','Sharper images and up to 90% less radiation. Sirona equipment.','Более точные снимки и до 90% меньше облучения. Аппарат Sirona.']]]},
+aesthetic:{h1:['Prirodan izgled, jer manje je više','A natural look, because less is more','Естественность, потому что меньше значит больше'],
+txt:['Neinvazivna estetska medicina lica: individualne konzultacije, provjereni materijali i poštovanje vaših proporcija.','Non-surgical facial aesthetics: a personal consultation, trusted materials and respect for your proportions.','Безоперационная эстетическая медицина лица: личная консультация, проверенные материалы и уважение к вашим пропорциям.'],
+img:'2018/04/em_05.jpg',who:'2024/04/tamara-mitranic.jpg',name:'dr Tamara Mitranić',role:['Estetska medicina, sertifikovani injektor','Aesthetic medicine, certified injector','Эстетическая медицина, сертифицированный инжектор'],
+svcH:['Estetski tretmani','Aesthetic treatments','Эстетические процедуры'],
+facts:[[['Morpheus8','Morpheus8','Morpheus8'],['Radiofrekvencija i mikroiglice. Tretman traje 15–20 minuta.','Radiofrequency with microneedling. The treatment takes 15–20 minutes.','Радиочастота и микроиглы. Процедура длится 15–20 минут.']],[['„Less is more“','“Less is more”','«Less is more»'],['Cilj je istaći ono najljepše, a ne promijeniti lični opis.','The aim is to bring out your best features, not to change who you are.','Цель — подчеркнуть лучшее, а не изменить вашу внешность.']],[['Prvo konzultacije','Consultation first','Сначала консультация'],['Očekivanja, tok tretmana, materijali i oporavak.','Expectations, procedure, materials and recovery.','Ожидания, ход процедуры, материалы и восстановление.']]],
+mkH:['Sve počinje razgovorom','It starts with a conversation','Всё начинается с разговора'],mkP:['Svakom tretmanu prethodi detaljna konzultacija, na temeljima iskrenosti i povjerenja.','Every treatment is preceded by a thorough consultation built on honesty and trust.','Каждой процедуре предшествует подробная консультация, основанная на честности и доверии.'],
+mkL:[['Razgovor o željama i očekivanjima','We talk through your wishes and expectations','Обсуждаем пожелания и ожидания'],['Procjena proporcija i izbor tehnike','We assess proportions and choose a technique','Оцениваем пропорции и выбираем технику'],['Sigurni, svjetski priznati materijali','Safe, internationally recognised materials','Безопасные материалы с мировым признанием'],['Jasne smjernice za period poslije tretmana','Clear aftercare guidance','Понятные рекомендации после процедуры']],
+mkImg:'2018/04/em_05.jpg',
+cases:['2016/02/prije-poslije-novo.jpg','2016/02/prije-poslije-novo2.jpg','2018/04/rad_pocetna_01.jpg','2018/04/rad_pocetna_02.jpg'],
+services:[
+[['Hijaluronski fileri','Hyaluronic fillers','Гиалуроновые филлеры'],['Korekcija volumena i kontura lica i usana, uz prirodan rezultat.','Restores volume and contour of face and lips with a natural result.','Коррекция объёма и контуров лица и губ с естественным результатом.']],
+[['Botox terapija bora','Botox for wrinkles','Ботокс от морщин'],['Ublažavanje mimičnih bora.','Softens expression lines.','Смягчение мимических морщин.']],
+[['Mezoterapija','Mesotherapy','Мезотерапия'],['Injekciona njega za kvalitet i svježinu kože.','Injectable care for skin quality and freshness.','Инъекционный уход для качества и свежести кожи.']],
+[['Mezoniti','Thread lifting','Мезонити'],['Neinvazivno zatezanje i podrška koži.','Minimally invasive tightening and support for the skin.','Малоинвазивная подтяжка и поддержка кожи.']],
+[['PRP terapija','PRP therapy','PRP-терапия'],['Podmlađivanje kože plazmom iz vaše krvi.','Skin rejuvenation with plasma from your own blood.','Омоложение кожи плазмой из вашей крови.']],
+[['Morpheus8','Morpheus8','Morpheus8'],['Zatezanje i remodelovanje kože. Oporavak najčešće 1–2 dana. Ne radi se u trudnoći, tokom dojenja i kod pejsmejkera.','Skin tightening and remodelling. Recovery is usually 1–2 days. Not performed during pregnancy, breastfeeding or with a pacemaker.','Подтяжка и ремоделирование кожи. Восстановление обычно 1–2 дня. Не проводится при беременности, кормлении грудью и кардиостимуляторе.']]]}};
+
+const TEAM=[['2016/01/mitranic_dental_mitranic_janko.jpg','dr Janko Mitranić',['Stomatolog u ordinaciji Mitranić.','Dentist at Mitranić clinic.','Стоматолог клиники Mitranić.']],
+['2024/04/tamara-mitranic.jpg','dr Tamara Mitranić',['Stomatolog i licencirani ljekar u oblasti nehirurške estetske medicine lica.','Dentist, licensed in non-surgical facial aesthetic medicine.','Стоматолог, лицензированный врач безоперационной эстетической медицины лица.']],
+['2014/11/sabotic_senada.jpg','Senada Sabotić',['Stomatološka sestra','Dental nurse','Медсестра стоматологии']]];
+
+/* hero, services, makeover */
+function renderMode(){
+const m=MODE[mode];document.documentElement.dataset.mode=mode;
+$$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+$('#h1').textContent=tr(m.h1);$('#heroTxt').textContent=tr(m.txt);
+$('#heroImg').src=U+m.img;$('#heroImg').alt=tr(m.svcH);$('#whoImg').src=U+m.who;$('#whoImg').alt=m.name;$('#whoName').textContent=m.name;$('#whoRole').textContent=tr(m.role);
+$('#facts').innerHTML=m.facts.map(f=>`<div><b>${tr(f[0])}</b><span>${tr(f[1])}</span></div>`).join('');
+$('#svcH').textContent=tr(m.svcH);
+$('#svc').innerHTML=m.services.map((s,i)=>`<details><summary>${tr(s[0])}</summary><p>${tr(s[1])}</p><button class="btn" data-book="${i}">${tr(T.bookThis)}</button></details>`).join('');
+$('#mkH').textContent=tr(m.mkH);$('#mkP').textContent=tr(m.mkP);$('#mkL').innerHTML=m.mkL.map(x=>`<li>${tr(x)}</li>`).join('');$('#mkImg').src=U+m.mkImg;$('#mkImg').alt=tr(m.mkH);
+$('#thumbs').innerHTML=m.cases.map((c,i)=>`<button data-case="${i}" aria-label="${i+1}"><img src="${U+c}" alt="" width="120" height="120"></button>`).join('');
+setCase(0);
+}
+function setCase(i){const src=U+MODE[mode].cases[i],u=`url("${src}")`,im=new Image();im.onload=()=>{if($('#after').style.backgroundImage.includes(src))$('#cmp').style.aspectRatio=im.naturalWidth+'/'+im.naturalHeight*.49};im.src=src;$('#before').style.backgroundImage=u;$('#after').style.backgroundImage=u;$$('[data-case]').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#range').value=50;$('#cmp').style.setProperty('--p','50%')}
+$('#range').oninput=e=>$('#cmp').style.setProperty('--p',e.target.value+'%');
+$('#range').setAttribute('aria-label','Prije / Poslije');
+
+/* booking */
+const B={step:0,dir:'dental',svc:null,doc:null,date:null,time:null,name:'',phone:'',err:''};
+const BS=[['Usluga','Service','Услуга'],['Doktor','Doctor','Врач'],['Vrijeme','Time','Время'],['Kontakt','Contact','Контакт']];
+const W={dir:['Oblast','Area','Направление'],svc:['Usluga','Service','Услуга'],consult:['Nisam siguran, treba mi pregled','Not sure, I need a check-up','Не знаю, нужен осмотр'],any:['Prvi slobodan doktor','First available doctor','Любой свободный врач'],day:['Željeni dan','Preferred day','Желаемый день'],time:['Željeno vrijeme','Preferred time','Желаемое время'],name:['Ime i prezime','Full name','Имя и фамилия'],phone:['Telefon','Phone','Телефон'],next:['Dalje','Next','Далее'],back:['Nazad','Back','Назад'],wa:['Pošaljite preko WhatsAppa','Send via WhatsApp','Отправить в WhatsApp'],mail:['Pošaljite e-mailom','Send by email','Отправить на e-mail'],need:['Izaberite opciju da nastavite.','Choose an option to continue.','Выберите вариант, чтобы продолжить.'],needC:['Upišite ime i ispravan broj telefona.','Enter your name and a valid phone number.','Укажите имя и корректный номер телефона.'],hello:['Dobar dan! Želim da zakažem termin.','Hello! I would like to book a visit.','Здравствуйте! Хочу записаться на приём.'],prev:['Poruka za ordinaciju','Message to the clinic','Сообщение для клиники']};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fmt=(d,o)=>new Intl.DateTimeFormat(['sr-Latn-ME','en-GB','ru-RU'][L],o).format(d);
+const parse=s=>new Date(s+'T12:00:00');
+function days(){const r=[],d=new Date();d.setHours(12,0,0,0);while(r.length<10){d.setDate(d.getDate()+1);if(d.getDay()%6)r.push(new Date(d))}return r}
+const svcName=()=>B.svc===-1?tr(W.consult):tr(MODE[B.dir].services[B.svc][0]);
+const docName=()=>B.doc==='any'?tr(W.any):B.doc;
+const msg=()=>`${tr(W.hello)}\n${tr(W.svc)}: ${svcName()}\n${tr(BS[1])}: ${docName()}\n${tr(W.day)}: ${fmt(parse(B.date),{weekday:'long',day:'numeric',month:'long'})}, ${B.time}\n${tr(W.name)}: ${B.name}\n${tr(W.phone)}: ${B.phone}`;
+const chip=(k,v,label,on,small='')=>`<button type="button" class="chip" data-k="${k}" data-v="${v}" aria-pressed="${on}">${label}${small?`<small>${small}</small>`:''}</button>`;
+const valid=()=>B.name.trim().length>1&&B.phone.replace(/\D/g,'').length>=7;
+function renderB(){
+$('#steps').innerHTML=BS.map((s,i)=>`<li class="${i<=B.step?'done':''}">${i+1}<span>. ${tr(s)}</span></li>`).join('');
+let h='';
+if(B.step===0)h=`<b>${tr(W.dir)}</b><div class="chips">${chip('dir','dental',tr(T.mDent),B.dir==='dental')}${chip('dir','aesthetic',tr(T.mAes),B.dir==='aesthetic')}</div><b>${tr(W.svc)}</b><div class="chips">${MODE[B.dir].services.map((s,i)=>chip('svc',i,tr(s[0]),B.svc===i)).join('')}${chip('svc',-1,tr(W.consult),B.svc===-1)}</div>`;
+if(B.step===1){const d=B.dir==='dental'?['dr Janko Mitranić','dr Tamara Mitranić','any']:['dr Tamara Mitranić'];h=`<b>${tr(BS[1])}</b><div class="chips">${d.map(x=>chip('doc',x,x==='any'?tr(W.any):x,B.doc===x)).join('')}</div>`}
+if(B.step===2){const t=[];for(let m=480;m<=870;m+=30)t.push(`${String(m/60|0).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`);h=`<b>${tr(W.day)}</b><div class="chips">${days().map(d=>chip('date',iso(d),fmt(d,{day:'numeric',month:'short'}),B.date===iso(d),fmt(d,{weekday:'short'}))).join('')}</div><b>${tr(W.time)}</b><div class="chips">${t.map(x=>chip('time',x,x,B.time===x)).join('')}</div>`}
+if(B.step===3)h=`<div class="two"><label class="f">${tr(W.name)}<input type="text" id="bName" autocomplete="name"></label><label class="f">${tr(W.phone)}<input type="tel" id="bPhone" autocomplete="tel"></label></div><b>${tr(W.prev)}</b><div class="summary" id="bSum"></div><div class="actions"><a class="btn" id="bWa" target="_blank" rel="noopener">${tr(W.wa)}</a><a class="btn ghost" id="bMail">${tr(W.mail)}</a></div>`;
+h+=`<p class="err" role="alert">${B.err?tr(W[B.err]):''}</p><div class="nav2">${B.step?`<button class="btn ghost" data-nav="-1">${tr(W.back)}</button>`:'<span></span>'}${B.step<3?`<button class="btn" data-nav="1">${tr(W.next)}</button>`:''}</div>`;
+$('#wizard').innerHTML=h;
+if(B.step===3){$('#bName').value=B.name;$('#bPhone').value=B.phone;const up=()=>{B.name=$('#bName').value;B.phone=$('#bPhone').value;$('#bSum').textContent=msg();$('#bWa').href='https://wa.me/38269228089?text='+encodeURIComponent(msg());$('#bMail').href='mailto:info@mitranicdental.com?subject='+encodeURIComponent(tr(T.book))+'&body='+encodeURIComponent(msg());if(valid()){B.err='';$('.err').textContent=''}};$('#bName').oninput=$('#bPhone').oninput=up;up();
+$('#bWa').onclick=$('#bMail').onclick=e=>{if(!valid()){e.preventDefault();B.err='needC';$('.err').textContent=tr(W.needC)}}}
+}
+$('#wizard').onclick=e=>{
+const c=e.target.closest('[data-k]'),n=e.target.closest('[data-nav]');
+if(c){let{k,v}=c.dataset;if(k==='svc')v=+v;if(k==='dir'&&v!==B.dir){B.svc=null;B.doc=null}B[k]=v;B.err='';renderB();$(`[data-k="${k}"][data-v="${v}"]`)?.focus({preventScroll:true})}
+if(n){const d=+n.dataset.nav;const ok=[B.svc!==null,!!B.doc,B.date&&B.time][B.step];if(d>0&&!ok){B.err='need';renderB();return}B.step+=d;B.err='';renderB()}};
+$('#svc').onclick=e=>{const b=e.target.closest('[data-book]');if(!b)return;if(B.dir!==mode)B.doc=null;B.dir=mode;B.svc=+b.dataset.book;B.step=1;B.err='';renderB();$('#zakazivanje').scrollIntoView()};
+
+/* warranty */
+const WT=[[['Krunice i mostovi','Crowns and bridges','Коронки и мосты'],5],[['Parcijalne proteze','Partial dentures','Частичные протезы'],3],[['Totalne proteze','Full dentures','Полные протезы'],2],[['Kompozitni ispuni','Composite fillings','Композитные пломбы'],2]];
+const RULES=[[['Kako se ostvaruje garancija','How to claim','Как воспользоваться гарантией'],[['Obavijestite ordinaciju prije ostvarivanja garancije.','Notify the clinic before making a claim.','Сообщите в клинику до обращения по гарантии.'],['Jednom godišnje obavezan je pregled, kod nas ili kod vašeg stomatologa uz pisani dokaz.','A yearly check-up is required, with us or with your local dentist with written proof.','Раз в год обязателен осмотр: у нас или у вашего стоматолога с письменным подтверждением.'],['Poslije liječenja parodontopatije savjetujemo kontrole 3–4 puta godišnje.','After periodontal treatment we advise check-ups 3–4 times a year.','После лечения пародонтита советуем осмотры 3–4 раза в год.'],['Manje popravke možete obaviti u svojoj zemlji: uz račun vraćamo do 50 €.','Minor repairs can be done in your country: with a receipt we refund up to €50.','Мелкий ремонт можно сделать в своей стране: по чеку вернём до 50 €.'],['Neplanirano liječenje kanala nakon pripreme zuba za krunice nije obuhvaćeno.','Unexpected root canal treatment after crown preparation is not covered.','Непредвиденное лечение каналов после подготовки под коронки не покрывается.']]],
+[['Kada se garancija umanjuje ili poništava','When cover is reduced or void','Когда гарантия сокращается или аннулируется'],[['Izostanak godišnjeg pregleda.','A missed yearly check-up.','Пропуск ежегодного осмотра.'],['Zanemarena oralna higijena ili nepoštovanje uputstava.','Poor oral hygiene or not following instructions.','Плохая гигиена или несоблюдение рекомендаций.'],['Neadekvatno čuvanje proteze ili slučajno mehaničko oštećenje.','Improper denture care or accidental damage.','Неправильный уход за протезом или случайная поломка.'],['Veliki gubitak ili dobitak tjelesne mase u kratkom periodu.','Large weight loss or gain in a short time.','Резкая потеря или набор веса.'],['Opšta oboljenja ili terapije koje utiču na zube (npr. dijabetes, osteoporoza, zračenje).','Conditions or therapies affecting the teeth (e.g. diabetes, osteoporosis, radiation).','Заболевания и терапии, влияющие на зубы (например, диабет, остеопороз, облучение).'],['Korekcije kod drugog stomatologa bez dogovora sa nama.','Corrections by another dentist without agreeing it with us.','Исправления у другого стоматолога без согласования с нами.']]]];
+let wt=0;
+const addY=(d,n)=>{const r=new Date(d),m=r.getMonth();r.setFullYear(r.getFullYear()+n);if(r.getMonth()!==m)r.setDate(0);return r};
+const long=d=>fmt(d,{day:'numeric',month:'long',year:'numeric'});
+const yrs=n=>[n+(n<5?' godine':' godina'),n+' years',n+(n<5?' года':' лет')][L];
+function renderW(){
+$('#wTypes').innerHTML=WT.map((w,i)=>`<button type="button" class="chip" data-w="${i}" aria-pressed="${i===wt}">${tr(w[0])}</button>`).join('');
+const n=WT[wt][1];$('#wYears').textContent=yrs(n);
+const v=$('#wDate').value;if(!v){$('#wOut').innerHTML=`<p class="lead">${tr(T.wPick)}</p>`;return}
+const s=parse(v),end=addY(s,n),now=new Date();let li='';
+for(let i=1;i<=n;i++){const d=addY(s,i);li+=`<li class="${d<now?'past':''}">${tr(T.wCheck)} <b>${long(d)}</b></li>`}
+$('#wOut').innerHTML=`<h3>${tr(end<now?T.wOver:T.wUntil)} ${long(end)}</h3><ul class="line">${li}</ul>${end<now?'':`<button class="btn ghost" id="ics">${tr(T.wIcs)}</button>`}`;
+const b=$('#ics');if(b)b.onclick=()=>{let c='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Mitranic//Garancija//ME\r\n';for(let i=1;i<=n;i++){const d=addY(s,i);d.setDate(d.getDate()-14);if(d<now)continue;c+=`BEGIN:VEVENT\r\nUID:mitranic-${v}-${i}@mockup\r\nDTSTAMP:${iso(now).replace(/-/g,'')}T000000Z\r\nDTSTART;VALUE=DATE:${iso(d).replace(/-/g,'')}\r\nSUMMARY:Mitranić: ${tr(T.wCheck)} ${long(addY(s,i))}\r\nEND:VEVENT\r\n`}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c+'END:VCALENDAR\r\n'],{type:'text/calendar'}));a.download='mitranic-garancija.ics';a.click()};
+}
+$('#wTypes').onclick=e=>{const b=e.target.closest('[data-w]');if(b){wt=+b.dataset.w;renderW()}};
+$('#wDate').max=iso(new Date());$('#wDate').onchange=renderW;
+const renderRules=()=>$('#rules').innerHTML=RULES.map(r=>`<details><summary>${tr(r[0])}</summary><ul>${r[1].map(x=>`<li>${tr(x)}</li>`).join('')}</ul></details>`).join('');
+
+/* tourism */
+const TT=[['Implantati','Implants','Импланты'],['Krunice i mostovi','Crowns and bridges','Коронки и мосты'],['Proteze','Dentures','Протезы'],['Izbjeljivanje','Whitening','Отбеливание'],['Smile Makeover','Smile Makeover','Smile Makeover'],['Pregled i savjet','Check-up and advice','Осмотр и консультация']];
+const pick=new Set();
+const WHY=[[['Ordinacija','The clinic','Клиника'],[['povoljne cijene','good value','выгодные цены'],['stručan kadar','skilled team','квалифицированные врачи'],['savremeni materijali i tehnologije','modern materials and technology','современные материалы и технологии']]],[['Grad Bar','The town of Bar','Город Бар'],[['plaže i šetališta','beaches and promenades','пляжи и набережные'],['kulturno-istorijski spomenici','historic sights','исторические памятники'],['Sutomore i noćni život','Sutomore and nightlife','Сутоморе и ночная жизнь']]]];
+const Q={subj:['Upit za dentalni turizam','Dental tourism request','Запрос: дент-туризм'],hello:['Dobar dan! Planiram posjetu Baru.','Hello! I am planning a visit to Bar.','Здравствуйте! Планирую поездку в Бар.'],treat:['Zanima me','I am interested in','Интересует'],none:['(izaberite iznad)','(choose above)','(выберите выше)'],dates:['Termin boravka','Dates of stay','Даты поездки'],n:['noći','nights','ночей'],from:['Dolazim iz','Coming from','Откуда'],bad:['Datum odlaska mora biti poslije dolaska.','Departure must be after arrival.','Дата отъезда должна быть позже приезда.'],imp:['Napomena: implantati obično traže dvije posjete, sa zarastanjem od 3–6 mjeseci između.','Note: implants usually need two visits, with 3–6 months of healing between them.','Важно: для имплантов обычно нужны два визита с перерывом на приживление 3–6 месяцев.']};
+function renderT(){
+$('#why').innerHTML=WHY.map(w=>`<div><h3>${tr(w[0])}</h3><ul>${w[1].map(x=>`<li>${tr(x)}</li>`).join('')}</ul></div>`).join('');
+$('#tTreat').innerHTML=TT.map((t,i)=>`<button type="button" class="chip" data-tt="${i}" aria-pressed="${pick.has(i)}">${tr(t)}</button>`).join('');
+sum();
+}
+function sum(){
+const a=$('#tIn').value,b=$('#tOut').value,f=$('#tFrom').value.trim(),bad=a&&b&&b<=a;
+let s=`${tr(Q.hello)}\n${tr(Q.treat)}: ${pick.size?[...pick].map(i=>tr(TT[i])).join(', '):tr(Q.none)}`;
+if(a&&b&&!bad)s+=`\n${tr(Q.dates)}: ${long(parse(a))} – ${long(parse(b))} (${tr(Q.n)}: ${Math.round((parse(b)-parse(a))/864e5)})`;
+if(f)s+=`\n${tr(Q.from)}: ${f}`;
+const note=(bad?'\n\n'+tr(Q.bad):'')+(pick.has(0)?'\n\n'+tr(Q.imp):'');
+$('#tSum').textContent=s+note;
+$('#tMail').href='mailto:info@mitranicdental.com?subject='+encodeURIComponent(tr(Q.subj))+'&body='+encodeURIComponent(s);
+$('#tCopy').onclick=()=>navigator.clipboard?.writeText(s).then(()=>$('#tCopy').textContent=tr(T.copied));
+}
+$('#tTreat').onclick=e=>{const b=e.target.closest('[data-tt]');if(!b)return;const i=+b.dataset.tt;pick.has(i)?pick.delete(i):pick.add(i);renderT()};
+['#tIn','#tOut','#tFrom'].forEach(s=>$(s).oninput=sum);
+$('#tIn').min=$('#tOut').min=iso(new Date());
+
+/* team, gallery, hours */
+const renderTeam=()=>$('#team').innerHTML=TEAM.map(p=>`<figure><img src="${U+p[0]}" alt="${p[1]}" width="320" height="400"><figcaption><h3>${p[1]}</h3><p>${tr(p[2])}</p></figcaption></figure>`).join('');
+const G=['07','02','04','08','06','01','09','05'].map(n=>`${U}2018/04/prostor_${n}-1024x${n==='09'?691:683}.jpg`);
+$('#gal').innerHTML=G.map((g,i)=>`<button data-i="${i}" aria-label="${i+1}"><img src="${g}" alt="Mitranić ${i+1}" width="300" height="190"></button>`).join('');
+let gi=0;const show=i=>{gi=(i+G.length)%G.length;$('#lbImg').src=G[gi]};
+$('#gal').onclick=e=>{const b=e.target.closest('[data-i]');if(b){show(+b.dataset.i);$('#lb').showModal()}};
+$('#lb').onclick=e=>{const b=e.target.closest('[data-g]');if(e.target===$('#lb')||b?.dataset.g==='0')$('#lb').close();else if(b)show(gi+ +b.dataset.g)};
+$('#lb').onkeydown=e=>{if(e.key==='ArrowRight')show(gi+1);if(e.key==='ArrowLeft')show(gi-1)};
+function renderHours(){
+const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Podgorica',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+const d=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(p.weekday),m=+p.hour*60+ +p.minute,open=d<5&&m>=480&&m<900;
+$('#dot').classList.toggle('on',open);
+$('#openTxt').textContent=open?['Otvoreno do 15:00','Open until 15:00','Открыто до 15:00'][L]:['Trenutno zatvoreno','Closed now','Сейчас закрыто'][L];
+const n=[['Ponedjeljak – petak','Monday – Friday','Понедельник – пятница'],['Subota i nedjelja','Saturday and Sunday','Суббота и воскресенье']];
+$('#hours').innerHTML=`<tr class="${d<5?'now':''}"><td>${tr(n[0])}</td><td>08:00–15:00</td></tr><tr class="${d>4?'now':''}"><td>${tr(n[1])}</td><td>${['zatvoreno','closed','закрыто'][L]}</td></tr>`;
+}
+
+/* global */
+function renderAll(){
+document.documentElement.lang=['sr-Latn-ME','en','ru'][L];
+$$('[data-t]').forEach(e=>e.textContent=tr(T[e.dataset.t]));
+$$('[data-l]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===L));
+renderMode();renderB();renderW();renderRules();renderT();renderTeam();renderHours();
+}
+const setStyle=s=>{document.documentElement.dataset.style=s;$$('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s))};
+$('#langs').onclick=e=>{const b=e.target.closest('[data-l]');if(b){L=+b.dataset.l;renderAll()}};
+$('#styles').onclick=e=>{const b=e.target.closest('[data-s]');if(b)setStyle(b.dataset.s)};
+$$('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;renderMode()});
+$('#burger').onclick=()=>$('#burger').setAttribute('aria-expanded',$('#nav').classList.toggle('open'));
+$('#nav').onclick=()=>$('#nav').classList.remove('open');
+setStyle('svjetlo');renderAll();setInterval(renderHours,60000);
+</script>
+</body>
+</html>
